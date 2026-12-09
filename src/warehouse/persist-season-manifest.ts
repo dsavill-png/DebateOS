@@ -137,7 +137,8 @@ export async function persistSeasonManifest(
             observation.audience !== policy.audience || observation.purpose !== policy.purpose ||
             observation.retention !== policy.retention || observation.grant !== null ||
             observation.verification !== 'observed' || observation.state !== 'observed' ||
-            JSON.stringify(observation.sourceId) !== JSON.stringify(row.id) ||
+            (typeof observation.sourceId !== 'string' && typeof observation.sourceId !== 'number') ||
+            String(observation.sourceId) !== event.id ||
             observed?.name !== row.name ||
             observed?.type !== row.type) {
           throw new Error('Conflicting event classification lineage');

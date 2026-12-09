@@ -16,6 +16,7 @@ As of 2026-11-26. Shared state for Dennis Commander and Jared Commander. `main` 
 - Next priority is public data acquisition and scrubbing. Prepare an initial five-judge comparison from permitted sources, incremental ETL for the populated warehouse, named read-only access to approved views, and aggregate coverage and quality reporting. Existing authorization rules continue to govern protected material.
 
 ## Completed Since Last Update
+- JS-002 proved the Michael Scott historical profile (Tabroom person 175248, four observed panels, two tournaments, and two SNU panels) through the proposed serving views in disposable PostgreSQL using the pinned public archive. The SQL is opt-in for isolated testing. Production root cause and live Site integration remain open. ETL stays paused.
 
 - [TASK-022](tasks/022-public-judge-analytics-mart.md) is Completed and merged through PR #26 at `6e743b843f3bc9d2657976a17bbe397912a7ae2a`. Verified head `f76917e830b70db5c128128fed965e7fff49bdbb` passed the GitHub-hosted full Node suite, TypeScript, Next.js production build, fresh migration, base-to-head upgrade preserving existing Person data, and PostgreSQL dump/restore. The public mart now serves Person × panel assignment facts, reproducible public summaries, SNU detail, evidence lineage, and read-time public-eligibility revocation. Protected vote/side/result/paradigm/affiliation fields remain gated. See the [implementation handoff](docs/handoffs/2026-11-24-public-judge-analytics-mart.md).
 
