@@ -2,7 +2,7 @@
 
 ## Executive Snapshot
 
-As of 2026-11-26. Shared state for Dennis Commander and Jared Commander. `main` remains trusted; draft work is review-only until merged.
+As of 2026-12-13. Shared state for Dennis Commander and Jared Commander. `main` remains trusted; draft work is review-only until merged.
 
 - Dennis approved resuming public Tabroom Phase 2 on November 23. TASK-008 remains Partial and does not gate product work. Continue using the human-safe GitHub handoff.
 - Dennis and Jared are shifting product validation toward coach-usable outputs before dashboards. The immediate judge-intelligence proof should answer human questions such as “Who is this judge?” with evidence-backed identity and history.
@@ -13,7 +13,7 @@ As of 2026-11-26. Shared state for Dennis Commander and Jared Commander. `main` 
 - The Codex dispatcher is operational. The remaining event-orchestrator wakeup gap is separate from the Codex pipeline.
 
 - The persistent Neon public warehouse now contains the validated 2025–26 collegiate-policy baseline of 401 canonical people and 8,868 distinct Person × panel assignments across 87 included divisions. The approved import, transactional recovery rehearsal and post-restore reconciliation passed. Detailed evidence is retained privately.
-- Next priority is public data acquisition and scrubbing. Prepare an initial five-judge comparison from permitted sources, incremental ETL for the populated warehouse, named read-only access to approved views, and aggregate coverage and quality reporting. Existing authorization rules continue to govern protected material.
+- Immediate product priority is end-to-end Judge Search integration and acceptance against the eligible public historical contract. Public engineering drafts [#44](https://github.com/dsavill-png/DebateOS/pull/44), [#45](https://github.com/dsavill-png/DebateOS/pull/45), and [#46](https://github.com/dsavill-png/DebateOS/pull/46) remain review-only. Jared owns downstream presentation and application integration; Dennis coordinates warehouse and backend work. No production release or expanded data-serving authority follows from this refresh.
 
 ## Completed Since Last Update
 
@@ -34,6 +34,9 @@ As of 2026-11-26. Shared state for Dennis Commander and Jared Commander. `main` 
 - [TASK-007](tasks/007-shared-project-state.md) established the shared state and session protocol.
 
 ## Current Work
+
+- Judge Search: [PR #44](https://github.com/dsavill-png/DebateOS/pull/44) proposes the v1 API contract; [PR #45](https://github.com/dsavill-png/DebateOS/pull/45) reports a historical identity replay correction and serving-view proof (48 Node tests, 10 SQL assertions, TypeScript passed); [PR #46](https://github.com/dsavill-png/DebateOS/pull/46) reports fresh migration and view-upgrade verification on disposable PostgreSQL. All three are open drafts, not merged or production-verified. Historical replay and reader verification for the #46 revision remain pending in the public PR record.
+- Evidence Search: [TASK-024 / PR #29](https://github.com/dsavill-png/DebateOS/pull/29) and [TASK-025 / PR #33](https://github.com/dsavill-png/DebateOS/pull/33) remain drafts. Source-backed relevance benchmarking, source navigation and intended-audience authorization remain acceptance gates; repository status is not proof of live deployment status. [Context Refresh PR #12](https://github.com/dsavill-png/DebateOS/pull/12) remains documentation-only and review-gated.
 
 - [TASK-021](tasks/021-judge-analytics-dimensional-model.md) is Completed and merged through PR #21 at `6147ac6c6cea28c69eeefa9d0f552abef100b813`. [ADR-004](docs/architecture/ADR-004-judge-analytics.md) is Accepted. Person × panel is the authoritative `debates judged` grain; two flighted debates in one named round count as two judged debates. Individual decisions and panel results remain separate facts. Protected vote/side/result/paradigm promotion remains gated on validation.
 
@@ -70,6 +73,8 @@ As of 2026-11-26. Shared state for Dennis Commander and Jared Commander. `main` 
 
 ## Known Blockers / Risks
 
+- Judge Search integration requires review of the current backend contract, provenance and audience eligibility, separately authorized restricted server-side application access, and end-to-end acceptance. Developer access must not be used as application credentials. No live database or Site test was performed for this documentation refresh. Expanded coverage and additional fields require separate review; private implementation records and protected research are intentionally excluded from this public snapshot.
+
 - TASK-003 still lacks a verified production-grade unattended authentication/session path, role boundaries, rate limits and permitted persistence/serving semantics. Dennis has chosen not to contact Tabroom/NSDA about DebateOS for now. Authenticated experiments therefore remain bounded, local/private, manually approved, and non-persistent. Coach-only, generic and tournament-admin entitlements and nonempty current-ballot access remain unverified.
 - The DebateOS Event Orchestrator (`Automation_996ef13630648191a4e3b8c843b62979`) was paused when checked on November 23. Its configured trigger is creation of a top-level comment on PR #1. The latest recorded run, `7b14f5fe-11dc-832e-bb38-5881f3f3d02b`, handled only the command fast path. On November 20 (Central Standard Time), [command 7042624192](https://github.com/dsavill-png/DebateOS/pull/1#issuecomment-7042624192) was posted at 08:53:37, [Actions run 44757840497](https://github.com/dsavill-png/DebateOS/actions/runs/44757840497) started at 08:53:40, and [result 7042640941](https://github.com/dsavill-png/DebateOS/pull/1#issuecomment-7042640941) was posted at 08:54:22 during the orchestrator's 08:54:17–08:54:29 run. No later run or corresponding `ORCH PROCESSED` marker was observed. The cause and duplicate-delivery behavior remain unverified. No new probe was posted against the paused automation. OpenAI Support case 20524159 has no confirmed fix.
 
@@ -81,7 +86,7 @@ As of 2026-11-26. Shared state for Dennis Commander and Jared Commander. `main` 
 - Keep TASK-014/TASK-015 authenticated work local/private. Do not release broad protected ingestion or vendor outreach. A bounded gold-record validation may proceed only through a separately approved safe local session path.
 ## Next Product Recommendation
 
-TASK-022 is now merged and verified. Immediate product work is review of the new public judge mart with Jared while keeping authenticated Tabroom validation private/local and bounded. The next backend decision is whether to separately approve a TASK-014 gold-record validation against the public Person × panel skeleton; persistent protected ingestion remains unapproved.
+TASK-022 remains merged and verified. Review Judge Search drafts #44–46 against the existing application before integration; preserve the existing Evidence Search experience. Proposed acceptance sequence: verify stable identity, historical coverage and both source links against eligible staging records; verify intended-member access and denial for signed-out and non-member users; smoke-test Evidence Search; define rollback and obtain separate release approval. Additional fields and current-season coverage are a separate milestone pending contract and authorization review. TASK-014 remains draft/gated and TASK-015 local/private; persistent protected ingestion remains unapproved.
 
 ## Recent Detailed Handoffs
 
