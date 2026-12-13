@@ -4,6 +4,14 @@
 
 DebateOS is an integrated policy-debate operating system, organizing knowledge around arguments and strategic decisions rather than merely files. Evidence Search and Judge Search are the first application capabilities. Stabilize relevance, source navigation and authorized access; then validate Judge Search against the eligible historical contract in the existing application. Additional judge fields and current-season coverage require separate contract, provenance and authorization review. Opponent intelligence, pre-round dossiers, round management and post-round learning are future directions, not released work orders. Dennis coordinates backend and warehouse development; Jared leads presentation and application integration. See [PROJECT_STATE.md](PROJECT_STATE.md) for current milestones and gates. No production change or broader ingestion is authorized by this roadmap; TASK-015 remains local/private.
 
+### Product and architecture direction — December 11 discussion
+
+- Keep three logical layers: canonical backend data and derived analysis; a stable, versioned middle-layer serving contract; and the application frontend. Backend changes must not break the frontend. Coordinate contract changes in staging before release. Use restricted server-side application credentials, not direct browser access or developer credentials.
+- Judge profiles should put actionable executive answers first, with source-linked history below. Future preference summaries must distinguish explicit paradigm statements from inferred classifications and observed individual voting records; unavailable or unverified fields stay unknown. Coach-labeled examples and held-out validation precede publication of any classification.
+- Evidence Search should return relevant evidence with minimal clicks, asking clarifying questions only when they materially change retrieval. Iterate with small user tests in QA before production promotion. The longer-term design keeps source documents in the evidence library and structured metadata, argument analysis and provenance in the warehouse, exposed through approved serving contracts. Do not migrate the existing search or context-refresh workflow until a reviewed replacement is validated.
+
+These are product and architecture directions, not approval to ingest protected data, publish derived profiles, grant access, or deploy changes. See [PROJECT_STATE.md](PROJECT_STATE.md) for execution gates.
+
 ## Phase 0 — Control plane and operating discipline
 
 Goal: make human/AI collaboration reliable before scaling implementation.
