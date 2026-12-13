@@ -1,5 +1,9 @@
 # DebateOS initial roadmap
 
+## Product direction and delivery sequence
+
+DebateOS is an integrated policy-debate operating system, organizing knowledge around arguments and strategic decisions rather than merely files. Evidence Search and Judge Search are the first application capabilities. Stabilize relevance, source navigation and authorized access; then validate Judge Search against the eligible historical contract in the existing application. Additional judge fields and current-season coverage require separate contract, provenance and authorization review. Opponent intelligence, pre-round dossiers, round management and post-round learning are future directions, not released work orders. Dennis coordinates backend and warehouse development; Jared leads presentation and application integration. See [PROJECT_STATE.md](PROJECT_STATE.md) for current milestones and gates. No production change or broader ingestion is authorized by this roadmap; TASK-015 remains local/private.
+
 ## Phase 0 — Control plane and operating discipline
 
 Goal: make human/AI collaboration reliable before scaling implementation.
